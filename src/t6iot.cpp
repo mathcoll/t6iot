@@ -8,34 +8,31 @@
 #include "t6iot.h"
 // nmap --script ssl-cert.nse -p 443 api.internetcollaboratif.info | grep SHA-1
 // openssl s_client -connect api.internetcollaboratif.info:443 -prexit -showcerts -state -status -tlsextdebug -verify 10
-// openssl s_client -showcerts -connect api.internetcollaboratif.info:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > cert.pem
 
-String VERSION = "2.0.20";
+String VERSION = "2.0.26";
 
-const char *fingerprint = "744e 6b9f 6c3b a7c8 cbc7 b5fa cd89 0a34 bdf8 5d73";
+const char *fingerprint = "f05b 9d18 5e34 5c8c b836 53a6 d206 34df e141 a804";
 const char* root_ca PROGMEM = R"EOF(
 -----BEGIN CERTIFICATE-----
-MIIDzzCCA3WgAwIBAgIRAKeo9Eff0mO8E7blUxb9yx8wCgYIKoZIzj0EAwIwOzEL
-MAkGA1UEBhMCVVMxHjAcBgNVBAoTFUdvb2dsZSBUcnVzdCBTZXJ2aWNlczEMMAoG
-A1UEAxMDV0UxMB4XDTI1MTIxMjIzNTcxMFoXDTI2MDMxMzAwNTMzOFowJDEiMCAG
-A1UEAxMZaW50ZXJuZXRjb2xsYWJvcmF0aWYuaW5mbzBZMBMGByqGSM49AgEGCCqG
-SM49AwEHA0IABCAjGqvn8mvSydMGRClU6o0pCgdzUH/S6SZX5Z5wcnsI4TCJmIbE
-dsFo009kMs1NgHmp5z6M1IFdnxtsr1wXvI+jggJvMIICazAOBgNVHQ8BAf8EBAMC
-B4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQU
-OZ7YxLUWfvm012FU6m+N19S8WSIwHwYDVR0jBBgwFoAUkHeSNWfE/6jMqeZ72YB5
-e8yT+TgwXgYIKwYBBQUHAQEEUjBQMCcGCCsGAQUFBzABhhtodHRwOi8vby5wa2ku
-Z29vZy9zL3dlMS9wNmcwJQYIKwYBBQUHMAKGGWh0dHA6Ly9pLnBraS5nb29nL3dl
-MS5jcnQwQQYDVR0RBDowOIIZaW50ZXJuZXRjb2xsYWJvcmF0aWYuaW5mb4IbKi5p
-bnRlcm5ldGNvbGxhYm9yYXRpZi5pbmZvMBMGA1UdIAQMMAowCAYGZ4EMAQIBMDYG
-A1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jLnBraS5nb29nL3dlMS9idHZkNjZaOXVR
-WS5jcmwwggEEBgorBgEEAdZ5AgQCBIH1BIHyAPAAdgCWl2S/VViXrfdDh2g3CEJ3
-6fA61fak8zZuRqQ/D8qpxgAAAZsVNi3TAAAEAwBHMEUCIER9Qn81EufHfwuV5Az/
-7QfIuMGBoNbFdaTywmdMh4kBAiEA655IsZZ7QJkB9sav4A66JTtQrXEYXeXUVWJw
-5AXWOXwAdgDLOPcViXyEoURfW8Hd+8lu8ppZzUcKaQWFsMsUwxRY5wAAAZsVNi3k
-AAAEAwBHMEUCIQDsY5ujkuaEB8eM8wdCiV+GdOxkPXzbnC40CYsWcHv8agIgD6em
-ZpAPu2x76q4+9w0JdWcGTo4fJqvRW45uv63q678wCgYIKoZIzj0EAwIDSAAwRQIh
-AN4n2UwUXyUeuTFE0Gc8DflM/MjxdoCaPSDguh8zogPxAiBzhVa4cwUY56P5GkvD
-P7io6DsaFm2ovMXMqKnY1nN2Eg==
+MIIDejCCAmKgAwIBAgIQf+UwvzMTQ77dghYQST2KGzANBgkqhkiG9w0BAQsFADBX
+MQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEQMA4GA1UE
+CxMHUm9vdCBDQTEbMBkGA1UEAxMSR2xvYmFsU2lnbiBSb290IENBMB4XDTIzMTEx
+NTAzNDMyMVoXDTI4MDEyODAwMDA0MlowRzELMAkGA1UEBhMCVVMxIjAgBgNVBAoT
+GUdvb2dsZSBUcnVzdCBTZXJ2aWNlcyBMTEMxFDASBgNVBAMTC0dUUyBSb290IFI0
+MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE83Rzp2iLYK5DuDXFgTB7S0md+8Fhzube
+Rr1r1WEYNa5A3XP3iZEwWus87oV8okB2O6nGuEfYKueSkWpz6bFyOZ8pn6KY019e
+WIZlD6GEZQbR3IvJx3PIjGov5cSr0R2Ko4H/MIH8MA4GA1UdDwEB/wQEAwIBhjAd
+BgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAd
+BgNVHQ4EFgQUgEzW63T/STaj1dj8tT7FavCUHYwwHwYDVR0jBBgwFoAUYHtmGkUN
+l8qJUC99BM00qP/8/UswNgYIKwYBBQUHAQEEKjAoMCYGCCsGAQUFBzAChhpodHRw
+Oi8vaS5wa2kuZ29vZy9nc3IxLmNydDAtBgNVHR8EJjAkMCKgIKAehhxodHRwOi8v
+Yy5wa2kuZ29vZy9yL2dzcjEuY3JsMBMGA1UdIAQMMAowCAYGZ4EMAQIBMA0GCSqG
+SIb3DQEBCwUAA4IBAQAYQrsPBtYDh5bjP2OBDwmkoWhIDDkic574y04tfzHpn+cJ
+odI2D4SseesQ6bDrarZ7C30ddLibZatoKiws3UL9xnELz4ct92vID24FfVbiI1hY
++SW6FoVHkNeWIP0GCbaM4C6uVdF5dTUsMVs/ZbzNnIdCp5Gxmx5ejvEau8otR/Cs
+kGN+hr/W5GvT1tMBjgWKZ1i4//emhA1JG1BbPzoLJQvyEotc03lXjTaCzv8mEbep
+8RqZ7a2CPsgRbuvTPBwcOMBBmuFeU88+FSBX6+7iP0il8b4Z0QFqIwwMHfs/L6K1
+vepuoxtGzi4CZ68zJpiq1UvSqTbFJjtbD4seiMHl
 -----END CERTIFICATE-----
 )EOF";
 IPAddress							dns(8, 8, 8, 8); //Google dns
@@ -225,7 +222,7 @@ void t6iot::set_object_secret(String secret) {
 		Serial.println(F("t6 > Using secret from Object to encrypt payload"));
 	}
 }
-int t6iot::createDatapoint(DynamicJsonDocument &payload) {
+int t6iot::createDatapoint(JsonDocument &payload) {
 	t6iot::set_endpoint("/v2.0.1/data/"); // Set the t6iot API endpoint.
 	String payloadStr;
 	serializeJson(payload, payloadStr);
@@ -241,6 +238,8 @@ int t6iot::createDatapoint(DynamicJsonDocument &payload) {
 	if (_httpPort == 443) {
 		if (_DEBUG > 0) {
 			Serial.printf("t6 > HTTPS / Using fingerprint: %s\n", fingerprint);
+			Serial.printf("t6 > HTTPS / Using _key: %s\n", _key);
+			Serial.printf("t6 > HTTPS / Using _secret: %s\n", _secret);
 		}
 		#if defined(ESP8266)
 			if (_DEBUG > 0) {
@@ -413,7 +412,7 @@ int t6iot::createDatapoint(DynamicJsonDocument &payload) {
 		#endif
 	}
 }
-int t6iot::createDatapoints(DynamicJsonDocument &payload) {
+int t6iot::createDatapoints(JsonDocument &payload) {
 	return createDatapoint(payload); // This is a shortcut
 }
 String t6iot::_getSignedPayload(String &payload, String &object_id, String &object_secret) { // TODO

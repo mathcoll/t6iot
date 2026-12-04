@@ -45,8 +45,8 @@
 			void set_object_id(String object_id);
 			void set_object_secret(String secret);
 			void set_wifi(const String& ssid, const String& pass);
-			int createDatapoint(DynamicJsonDocument& payload);
-			int createDatapoints(DynamicJsonDocument& payload);
+			int createDatapoint(JsonDocument& payload);
+			int createDatapoints(JsonDocument& payload);
 
 			bool isLocked();
 			void lockSleep();

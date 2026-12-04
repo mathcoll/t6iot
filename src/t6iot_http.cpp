@@ -66,7 +66,7 @@ bool t6iot_Http::startHttp(int port) {
 		serverHttp.begin();
 		Serial.println(F("t6 > HTTP listening to:"));
 		Serial.print(F("t6 > http://"));
-		Serial.print(WiFi.localIP().toString().c_str());
+		// Serial.print(WiFi.localIP().toString().c_str());
 		Serial.print(F(":"));
 		Serial.println(port);
 		Serial.println(F("t6 > HTTP started"));
@@ -152,7 +152,7 @@ String t6iot_Http::getPinMode(int pin) {
 
 bool t6iot_Http::subscribe_chan(String channel) {
 	Serial.println("[WSc] subscribe object to WS server. Channel: " + channel);
-	DynamicJsonDocument json(256);
+	JsonDocument json;
 	String databuf;
 	json["command"] = "subscribe";
 	json["channel"] = channel;
@@ -163,7 +163,7 @@ bool t6iot_Http::subscribe_chan(String channel) {
 
 bool t6iot_Http::unsubscribe_chan(String channel) {
 	Serial.println("[WSc] unsubscribe object to WS server. Channel: " + channel);
-	DynamicJsonDocument json(256);
+	JsonDocument json;
 	String databuf;
 	json["command"] = "unsubscribe";
 	json["channel"] = channel;
@@ -177,7 +177,7 @@ bool t6iot_Http::addDynamicRoutes() {
 		StreamString output;
 		if (output.reserve(512)) {
 			output.printf(ssdpTemplate,
-				WiFi.localIP().toString().c_str(),
+				"", // WiFi.localIP().toString().c_str(),
 				String(SSDP_deviceType).c_str(),
 				String(SSDP_friendlyName).c_str(),
 				String("/description.xml").c_str(),
@@ -295,7 +295,7 @@ bool t6iot_Http::addDynamicRoutes() {
 		const byte allPins[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 };
 		const byte COUNT = sizeof(allPins);
 		if (_pin) {
-			StaticJsonDocument < 4096 > jsonValues;
+			JsonDocument jsonValues;
 			JsonArray pins = jsonValues.createNestedArray("pins");
 			for (int p = 0; p < COUNT; p++) {
 				JsonObject npin = pins[p].createNestedObject("pin" + String(allPins[p]));

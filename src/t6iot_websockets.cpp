@@ -25,7 +25,7 @@ t6iot_Websockets::t6iot_Websockets() {
 bool subscribe(String channel) {
 	Serial.println("t6 > subscribe object to WS server. Channel: " + channel);
 	if (claimed) {
-		DynamicJsonDocument json(256);
+		JsonDocument json;
 		String databuf;
 		json["command"] = "subscribe";
 		json["channel"] = channel;
@@ -40,7 +40,7 @@ bool subscribe(String channel) {
 bool unsubscribe(String channel) {
 	Serial.println("t6 > unsubscribe object to WS server. Channel: " + channel);
 	if (claimed) {
-		DynamicJsonDocument json(256);
+		JsonDocument json;
 		String databuf;
 		json["command"] = "unsubscribe";
 		json["channel"] = channel;
@@ -227,7 +227,7 @@ if(file) {
 							const char* t6FlowId = "fake-flow-id-hallVal";
 							Serial.print("t6 > hallRead:");
 							Serial.println(String(hallVal));
-							DynamicJsonDocument payload(1024);
+							JsonDocument payload;
 							payload[String("value")] = hallVal;
 							payload[String("flow_id")] = t6FlowId;
 							payload[String("mqtt_topic")] = "";
@@ -239,7 +239,7 @@ if(file) {
 					} else if (strcmp(measurement, "measurementConfig1") == 0) {
 						Serial.println(F("t6 > measurementConfig1:"));
 
-						DynamicJsonDocument payload(1024);
+						JsonDocument payload;
 						const char *t6FlowId = "fake-flow-id-measurementConfig1";
 						payload[String("value")] = 123456789; // TODO
 						payload[String("flow_id")] = t6FlowId;
@@ -343,7 +343,7 @@ void t6iot_Websockets::claimObject() {
 	Serial.println("t6 > claimObject to WS server. object_id: " + _object_id);
 	String payload = "{\"object_id\": \"" + _object_id + "\"}";
 	ArduinoJWT jwt = ArduinoJWT(_object_secret);
-	DynamicJsonDocument json(256);
+	JsonDocument json;
 	String databuf;
 	json["command"] = "claimObject";
 	json["object_id"] = _object_id;
